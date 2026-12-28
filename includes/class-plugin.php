@@ -53,6 +53,14 @@ class Plugin {
         if ( $current !== $config->schema_version() ) {
             Installer::install_schema( null, $config );
         }
+        // Activation may be skipped when active_plugins is applied from
+        // settings as code, so make sure the drop-in and cron event exist.
+        if ( defined( 'WP_CONTENT_DIR' ) && ! file_exists( WP_CONTENT_DIR . '/object-cache.php' ) ) {
+            Installer::install_dropin();
+        }
+        if ( function_exists( 'wp_next_scheduled' ) && ! wp_next_scheduled( self::CRON_HOOK ) ) {
+            wp_schedule_event( time() + 60, self::CRON_SCHEDULE, self::CRON_HOOK );
+        }
     }
 
     /**

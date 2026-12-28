@@ -28,6 +28,9 @@ class Store {
     /** @var int Number of SQL errors seen in this request. */
     public $errors = 0;
 
+    /** @var bool True after a SQL error; stops further cache queries this request. */
+    private $failed = false;
+
     public function __construct( $wpdb, Config $config ) {
         $this->wpdb   = $wpdb;
         $this->config = $config;
@@ -39,56 +42,76 @@ class Store {
     }
 
     private function safe_query( $sql ) {
+        if ( $this->failed ) {
+            return false;
+        }
         try {
             $result = $this->wpdb->query( $sql );
             if ( false === $result || '' !== (string) $this->wpdb->last_error ) {
                 $this->errors++;
+                $this->failed = true;
             }
             return $result;
         } catch ( \Throwable $e ) {
             $this->errors++;
+            $this->failed = true;
             return false;
         }
     }
 
     private function safe_row( $sql ) {
+        if ( $this->failed ) {
+            return null;
+        }
         try {
             $row = $this->wpdb->get_row( $sql, ARRAY_A );
             if ( '' !== (string) $this->wpdb->last_error ) {
                 $this->errors++;
+                $this->failed = true;
                 return null;
             }
             return is_array( $row ) ? $row : null;
         } catch ( \Throwable $e ) {
             $this->errors++;
+            $this->failed = true;
             return null;
         }
     }
 
     private function safe_col( $sql ) {
+        if ( $this->failed ) {
+            return array();
+        }
         try {
             $col = $this->wpdb->get_col( $sql );
             if ( '' !== (string) $this->wpdb->last_error ) {
                 $this->errors++;
+                $this->failed = true;
                 return array();
             }
             return is_array( $col ) ? $col : array();
         } catch ( \Throwable $e ) {
             $this->errors++;
+            $this->failed = true;
             return array();
         }
     }
 
     private function safe_var( $sql ) {
+        if ( $this->failed ) {
+            return null;
+        }
         try {
             $value = $this->wpdb->get_var( $sql );
             if ( '' !== (string) $this->wpdb->last_error ) {
                 $this->errors++;
+                $this->failed = true;
                 return null;
             }
             return $value;
         } catch ( \Throwable $e ) {
             $this->errors++;
+            $this->failed = true;
             return null;
         }
     }

@@ -93,11 +93,11 @@ function apply_filters( $tag, $value ) {
     return $value;
 }
 
-function add_action() {}
-function add_filter() {}
-function wp_next_scheduled() { return false; }
-function wp_schedule_event() { return true; }
-function wp_clear_scheduled_hook() { return true; }
+function add_action( $hook_name, $callback, $priority = 10, $accepted_args = 1 ) {}
+function add_filter( $hook_name, $callback, $priority = 10, $accepted_args = 1 ) {}
+function wp_next_scheduled( $hook_name, $args = array() ) { return false; }
+function wp_schedule_event( $timestamp, $recurrence, $hook_name, $args = array() ) { return true; }
+function wp_clear_scheduled_hook( $hook_name, $args = array() ) { return true; }
 
 require_once __DIR__ . '/../includes/autoload.php';
 require_once __DIR__ . '/../includes/class-wp-object-cache.php';

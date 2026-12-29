@@ -22,7 +22,7 @@ if ! command -v docker >/dev/null 2>&1; then
 fi
 
 cleanup() {
-  if [ "${KEEP_HARNESS:-0}" != "1" ]; then
+  if [[ "${KEEP_HARNESS:-0}" != "1" ]]; then
     docker rm -f "$WP_NAME" "$PG_NAME" >/dev/null 2>&1 || true
     docker network rm "$NET_NAME" >/dev/null 2>&1 || true
   fi
@@ -69,7 +69,7 @@ for _ in $(seq 1 60); do
   fi
   sleep 1
 done
-if [ "$ready" != "1" ]; then
+if [[ "$ready" != "1" ]]; then
   echo "PostgreSQL did not become ready" >&2
   docker logs "$PG_NAME" >&2 || true
   exit 1
@@ -118,7 +118,7 @@ for _ in $(seq 1 30); do
   fi
   sleep 1
 done
-if [ "$http_ready" != "1" ]; then
+if [[ "$http_ready" != "1" ]]; then
   echo "Apache did not start" >&2
   docker exec "$WP_NAME" sh -ec 'tail -50 /var/log/apache2/error.log 2>/dev/null || true' >&2 || true
   docker logs "$WP_NAME" >&2 || true

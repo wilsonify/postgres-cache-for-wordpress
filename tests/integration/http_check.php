@@ -56,7 +56,7 @@ curl_setopt( $ch, CURLOPT_POSTFIELDS, http_build_query( array(
     'log'         => 'admin',
     'pwd'         => 'password',
     'wp-submit'   => 'Log In',
-    'redirect_to' => 'http://' . $host . '/wp-admin/',
+    'redirect_to' => '/wp-admin/',
     'testcookie'  => '1',
 ) ) );
 curl_setopt( $ch, CURLOPT_COOKIEJAR, $admin_cookies );

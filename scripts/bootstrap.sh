@@ -8,13 +8,13 @@ PHAR="$TOOLS/phpunit.phar"
 VERSION="10.4.2"
 URL="https://phar.phpunit.de/phpunit-${VERSION}.phar"
 
-if [ -f "$PHAR" ]; then
+if [[ -f "$PHAR" ]]; then
   echo "phpunit phar already present at $PHAR"
   exit 0
 fi
 
 mkdir -p "$TOOLS"
 echo "Downloading PHPUnit ${VERSION}..."
-curl -fsSL "$URL" -o "$PHAR"
+curl --proto '=https' --tlsv1.2 -fsSL "$URL" -o "$PHAR"
 chmod +x "$PHAR"
 "${PHP:-php}" "$PHAR" --version

@@ -82,7 +82,6 @@ class WP_Object_Cache {
             global $wpdb;
         } else {
             $GLOBALS['pgcache_test_wpdb'] = $wpdb;
-            $wpdb = $wpdb;
         }
         $this->wpdb = $wpdb;
 

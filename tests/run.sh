@@ -15,7 +15,7 @@ else
   exit 2
 fi
 
-if [ -x vendor/bin/phpunit ]; then
+if [[ -x vendor/bin/phpunit ]]; then
   exec "$PHP" vendor/bin/phpunit --configuration phpunit.xml "$@"
 fi
 exec "$PHP" tests/tools/phpunit.phar --configuration phpunit.xml "$@"
